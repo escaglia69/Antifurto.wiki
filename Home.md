@@ -76,7 +76,11 @@ The sensore is made of a board designed with Fritzing [Sketch](https://github.co
 * 2 reed contacts connected to arduino interrupt pins (2,3)
 * a battery holder for CR123A or a battery holder for 10440 (ministilo)
 ### Base
-The base is an Arduino shield, suitable for both Arduino and Arduino mega boards, designed with Fritzing [Schetch](https://github.com/escaglia69/Antifurto/raw/master/Fritzing/base-BistratoV3.2.fzz), on which take place:
+The base is an Arduino shield, designed with Fritzing [Schetch](https://github.com/escaglia69/Antifurto/raw/master/Fritzing/base-BistratoV3.2.fzz), suitable for both Arduino and Arduino Mega boards. To have the full set of functions implemented it is mandatory to use a Arduino Mega board. It is also mandatory to have access to the internet, through ethernet shield or through wifi shield.
+The two directories present here refer to following hardware:
+1. basemega: Arduino Mega (or clone) + ethernet shield
+2. basemegaesp: Arduino Mega (or clone) + wifi shield based on ESP8266 or alternatively allinone board like this: [Robotdyn Mega Wifi](https://robotdyn.com/mega-wifi-r3-atmega2560-esp8266-flash-32mb-usb-ttl-ch340g-micro-usb.html)
+On the base are mounted the following components:
 * a nrf24l01+ module with external antenna
 * a 5V to 3.3V dc-dc converter to feed nrf24l01+ module
 * a 5v driven relay connected to 2 terminals to connect an acoustical alarm or something else
