@@ -99,4 +99,9 @@ On the base are mounted the following components:
 * 2 leds (1 to signal armed state, 1 to signal alarmed state)
 * 4 pins header for external i2c lcd 16x2 display
 
-![Base](https://github.com/escaglia69/Antifurto/raw/master/images/base.jpg)
+![Base](https://github.com/escaglia69/Antifurto/raw/master/images/base.jpeg)
+
+## Blynk
+Code contains sections to implement integration with Blynk platform, so that I can have, just on my mobile phone, an app interacting remotely with my system with display and virtual buttons doing the same things I can do phisycally on my device, plus more features like e.g. displaying graphically the history of temperatures in every room or closening/opening shutters.
+
+![Blynk App](https://github.com/escaglia69/Antifurto/raw/master/images/Blynk.png)
