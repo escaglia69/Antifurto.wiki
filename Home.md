@@ -1,5 +1,65 @@
 # Architecture
-The system is made of a base and as many sensors as the number of external gates, doors or windows. Each sensor communicates unidirectionally with the base with a nrf24l01 protocol.
+The system is made of a base and as many sensors as the number of external gates, doors or windows. Each sensor communicates unidirectionally in transmission with the base using nrf24l01 modules.
 ## The sensors
+Each sensor takes care to:
+* retrieve the open/closed state of a reed contact close to the window or door
+* retrieve the open/closed state of a reed contact close to the external shutter, if present
+* retrieve the internal temperature of the room. In case of more than a gate in a room, just a sensor retrieve the temperature
 
+The fact that the sensor just transmit and never receives makes it possible to minimize its power consumption.
+It works in deep sleep mode, consuming just a few micro amperes, and it wakes up only in 2 cases:
+* regularly every 2 minutes circa driven by a timer
+* if one of the two the reed contacts changes its state, using arduino pro mini two interrupt inputs
+
+This low power consumption makes a rechargeable li-ion 3.7 V battery last for some months
 ## The base
+The base takes care to:
+* receive data sent by sensors
+* show them as they arrive, or progressively pressing a push button, on a 16x2 LCD display
+* act as an alarm: it can be armed with a push button so that, when one of the sensors detects an open gate, it triggers two events: it activates a relay that close a circuit, typically connected to an acoustical alarm, and send a message to a mobile phone using the Blynk platform (https://blynk.io)
+* host a simple http server accepting simple commands in input as the following:
+
+`
+arm
+unarm
+alarmreset
+allIntEnabled
+allIntDisabled
+allExtEnabled
+allExtDisabled
+printEnabled
+intEnable?id=
+intDisable?id=
+extEnable?id=
+extDisable?id=
+sync
+reset
+`
+
+and showing all data received in json format like the following:
+
+`
+{"Sensor": [
+	{"Id":"00", "Temp":"48.62", "Int door":"1", "Ext door":"0", "Battery V":"3.75", "Read time":"28/04/2019 10:21:17"},
+	{"Id":"01", "Temp":"20.26", "Int door":"1", "Ext door":"0", "Battery V":"3.13", "Read time":"28/04/2019 10:21:36"},
+	{"Id":"02", "Temp":"58.69", "Int door":"1", "Ext door":"0", "Battery V":"3.26", "Read time":"28/04/2019 10:21:44"},
+	{"Id":"03", "Temp":"18.62", "Int door":"1", "Ext door":"0", "Battery V":"3.39", "Read time":"21/04/2019 05:11:14"},
+	{"Id":"04", "Temp":"19.48", "Int door":"1", "Ext door":"0", "Battery V":"2.75", "Read time":"25/04/2019 17:17:09"},
+	{"Id":"05", "Temp":"56.05", "Int door":"1", "Ext door":"0", "Battery V":"3.36", "Read time":"28/04/2019 10:20:55"},
+	{"Id":"06", "Temp":"19.72", "Int door":"1", "Ext door":"0", "Battery V":"3.35", "Read time":"28/04/2019 10:19:54"},
+	{"Id":"07", "Temp":"19.96", "Int door":"1", "Ext door":"0", "Battery V":"3.33", "Read time":"28/04/2019 10:21:29"},
+	{"Id":"08", "Temp":"18.88", "Int door":"1", "Ext door":"0", "Battery V":"2.84", "Read time":"28/04/2019 10:21:42"},
+	{"Id":"09", "Temp":"37.07", "Int door":"1", "Ext door":"0", "Battery V":"3.67", "Read time":"28/04/2019 10:20:20"},
+	{"Id":"10", "Temp":"18.91", "Int door":"1", "Ext door":"0", "Battery V":"3.56", "Read time":"28/04/2019 10:21:40"},
+	{"Id":"11", "Temp":"18.32", "Int door":"1", "Ext door":"1", "Battery V":"3.84", "Read time":"28/04/2019 10:20:09"},
+	{"Id":"12", "Temp":"51.79", "Int door":"1", "Ext door":"0", "Battery V":"3.82", "Read time":"28/04/2019 10:21:20"},
+	{"Id":"13", "Temp":"35.35", "Int door":"1", "Ext door":"0", "Battery V":"3.66", "Read time":"28/04/2019 10:20:47"}
+],
+"Temp N":" 0.00",
+"Temp S":"15.90",
+"Temp O":"15.70",
+"Started at":"19/04/2019 15:43:25"
+}
+`
+* host a rf 433 MHz transmitter interacting with the remote automation system for closing/opening shutters I installed at home
+* interact with Blynk (https://blynk.io), a platform to easily expose all those function to a mobile app 
