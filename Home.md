@@ -1,5 +1,8 @@
 # Architecture
 The system is made of a base and as many sensors as the number of external gates, doors or windows. Each sensor communicates unidirectionally in transmission with the base using nrf24l01 modules.
+
+![Antifurto](https://github.com/escaglia69/Antifurto/blob/master/images/Antifurto.jpg)
+
 ## The sensors
 Each sensor takes care to:
 * retrieve the open/closed state of a reed contact close to the window or door
@@ -63,3 +66,22 @@ and showing all data received in json format like the following:
 `
 * host a rf 433 MHz transmitter interacting with the remote automation system for closing/opening shutters I installed at home
 * interact with Blynk (https://blynk.io), a platform to easily expose all those function to a mobile app 
+
+## Board and modules
+### Sensore
+The sensore is made of a board designed with Fritzing [Sketch](https://github.com/escaglia69/Antifurto/raw/master/Fritzing/sensoreV1.0.fzz) on top of which are mounted:
+* arduino pro mini 328 3.3V or 5V
+* a nrf24l01+ module
+* a temperature sensor (TMP36)
+* 2 reed contacts connected to arduino interrupt pins (2,3)
+* a battery holder for CR123A or a battery holder for 10440 (ministilo)
+### Base
+The base is an Arduino shield, suitable for both Arduino and Arduino mega boards, designed with Fritzing [Schetch](https://github.com/escaglia69/Antifurto/raw/master/Fritzing/base-BistratoV3.2.fzz), on which take place:
+* a nrf24l01+ module with external antenna
+* a 5V to 3.3V dc-dc converter to feed nrf24l01+ module
+* a 5v driven relay connected to 2 terminals to connect an acoustical alarm or something else
+* a RTC module DS1307
+* a RF 433MHz superhetherodyne transmitter
+* 2 push buttons (1 to display next sensor, 1 to arm and reset alarm)
+* 2 leds (1 to signal armed state, 1 to signal alarmed state)
+* 4 pins header for external i2c lcd 16x2 display
