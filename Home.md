@@ -18,7 +18,14 @@ This low power consumption makes a rechargeable li-ion 3.7 V battery last for so
 ## The base
 The base takes care to:
 * receive data sent by sensors
-* show them as they arrive, or progressively pressing a push button, on a 16x2 LCD display
+* show them as they arrive, or progressively pressing a push button, on a 16x2 LCD display, like this:
+
+![Display](https://github.com/escaglia69/Antifurto/raw/master/images/20190428_115045.jpg) where:
+  * Id: sensor number
+  * Temp: temperature
+  * In: internal door/window state (1 closed, 0 open)
+  * Ex: external shutter state (1 closed, 0 open)
+  * V: sensor battery voltage
 * act as an alarm: it can be armed with a push button so that, when one of the sensors detects an open gate, it triggers two events: it activates a relay that close a circuit, typically connected to an acoustical alarm, and send a message to a mobile phone using the Blynk platform (https://blynk.io)
 * host a simple http server accepting simple commands in input as the following:
 
@@ -67,7 +74,7 @@ and showing all data received in json format like the following:
 * host a rf 433 MHz transmitter interacting with the remote automation system for closing/opening shutters I installed at home
 * interact with Blynk (https://blynk.io), a platform to easily expose all those function to a mobile app 
 
-## Board and modules
+## Electronics
 ### Sensore
 The sensore is made of a board designed with Fritzing [Sketch](https://github.com/escaglia69/Antifurto/raw/master/Fritzing/sensoreV1.0.fzz) on top of which are mounted:
 * arduino pro mini 328 3.3V or 5V
@@ -75,6 +82,8 @@ The sensore is made of a board designed with Fritzing [Sketch](https://github.co
 * a temperature sensor (TMP36)
 * 2 reed contacts connected to arduino interrupt pins (2,3)
 * a battery holder for CR123A or a battery holder for 10440 (ministilo)
+
+![Sensore](https://github.com/escaglia69/Antifurto/raw/master/images/20190428_113817.jpg)
 ### Base
 The base is an Arduino shield, designed with Fritzing [Schetch](https://github.com/escaglia69/Antifurto/raw/master/Fritzing/base-BistratoV3.2.fzz), suitable for both Arduino and Arduino Mega boards. To have the full set of functions implemented it is mandatory to use a Arduino Mega board. It is also mandatory to have access to the internet, through ethernet shield or through wifi shield.
 The two directories present here refer to following hardware:
@@ -89,3 +98,5 @@ On the base are mounted the following components:
 * 2 push buttons (1 to display next sensor, 1 to arm and reset alarm)
 * 2 leds (1 to signal armed state, 1 to signal alarmed state)
 * 4 pins header for external i2c lcd 16x2 display
+
+![Base](https://github.com/escaglia69/Antifurto/blob/master/images/base.jpg)
